@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HRIS Recruitment Kanban</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+<style>
+body { background:#f4f6fb; }
+.card-box { border-radius:15px; padding:20px; background:#fff; box-shadow:0 5px 15px rgba(0,0,0,0.05);} 
+.kanban { display:flex; gap:15px; overflow-x:auto; }
+.kanban-column { background:#e9eef7; padding:10px; border-radius:10px; width:250px; }
+.kanban-item { background:#fff; padding:10px; border-radius:8px; margin-bottom:10px; cursor:grab; }
+</style>
+</head>
+<body>
+
+<div class="container mt-4">
+
+<h3 class="mb-4">HRIS Recruitment Dashboard</h3>
+
+<div class="row mb-4">
+<div class="col"><div class="card-box">Candidates<br><h2 id="cCount">0</h2></div></div>
+<div class="col"><div class="card-box">Jobs<br><h2 id="jCount">0</h2></div></div>
+<div class="col"><div class="card-box">Interviews<br><h2 id="iCount">0</h2></div></div>
+</div>
+
+<h5>Kanban Recruitment Pipeline</h5>
+<div class="kanban mt-3">
+
+<div class="kanban-column" id="applicant">
+<h6>Applicant</h6>
+<div class="kanban-item">Andi</div>
+<div class="kanban-item">Sinta</div>
+</div>
+
+<div class="kanban-column" id="screening">
+<h6>Screening</h6>
+<div class="kanban-item">Budi</div>
+</div>
+
+<div class="kanban-column" id="interview">
+<h6>Interview</h6>
+<div class="kanban-item">Rina</div>
+</div>
+
+<div class="kanban-column" id="offering">
+<h6>Offering</h6>
+</div>
+
+<div class="kanban-column" id="hired">
+<h6>Hired</h6>
+</div>
+
+</div>
+
+<hr class="mt-5">
+
+<h5>Add Candidate</h5>
+<input id="name" class="form-control mt-2" placeholder="Name">
+<select id="stage" class="form-control mt-2">
+<option value="applicant">Applicant</option>
+<option value="screening">Screening</option>
+<option value="interview">Interview</option>
+<option value="offering">Offering</option>
+<option value="hired">Hired</option>
+</select>
+<button class="btn btn-primary mt-2" onclick="addCandidate()">Add</button>
+
+</div>
+
+<script>
+const columns = ['applicant','screening','interview','offering','hired'];
+
+columns.forEach(id => {
+ new Sortable(document.getElementById(id), {
+   group: 'shared',
+   animation: 150,
+   onAdd: updateCount,
+   onRemove: updateCount
+ });
+});
+
+function addCandidate(){
+ let name = document.getElementById('name').value;
+ let stage = document.getElementById('stage').value;
+ let div = document.createElement('div');
+ div.className='kanban-item';
+ div.innerText=name;
+ document.getElementById(stage).appendChild(div);
+ updateCount();
+}
+
+function updateCount(){
+ document.getElementById('cCount').innerText = document.querySelectorAll('.kanban-item').length;
+ document.getElementById('jCount').innerText = 3;
+ document.getElementById('iCount').innerText = document.getElementById('interview').children.length -1;
+}
+
+updateCount();
+</script>
+
+</body>
+</html>
